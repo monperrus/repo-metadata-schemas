@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "links",
+  "description": "Where the work can be reached.",
+  "type": "object",
+  "required": ["schema"],
+  "minProperties": 2,
+  "properties": {
+    "schema": { "type": "string" },
+    "public_url": {
+      "type": "string",
+      "pattern": "^https?://[^\\s/]+\\S*$",
+      "description": "URL that anyone can open."
+    },
+    "private_url": {
+      "type": "string",
+      "pattern": "^https?://[^\\s/]+\\S*$",
+      "description": "URL behind a login or on a private network.",
+      "x-private-only": true
+    }
+  },
+  "additionalProperties": false
+}
