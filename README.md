@@ -18,7 +18,8 @@ referencePublication = "https://doi.org/10.1000/example"
 ```
 
 - [`root.schema.json`](root.schema.json): every table must have a `schema`, pinned to a full commit SHA.
-- [`links.schema.json`](links.schema.json): `public_url`, and `private_url` for private repositories.
+- [`links.schema.json`](links.schema.json): `public_url`, and `private_url` for private
+  repositories. Each is one URL or a list of URLs.
 - [`deployment.schema.json`](deployment.schema.json): host, platform, app and deploy command.
 
 A block schema is one of:

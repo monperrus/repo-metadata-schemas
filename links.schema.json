@@ -3,21 +3,45 @@
   "title": "links",
   "description": "Where the work can be reached.",
   "type": "object",
-  "required": ["schema"],
+  "required": [
+    "schema"
+  ],
   "minProperties": 2,
   "properties": {
-    "schema": { "type": "string" },
+    "schema": {
+      "type": "string"
+    },
     "public_url": {
-      "type": "string",
-      "pattern": "^https?://[^\\s/]+\\S*$",
+      "$ref": "#/$defs/urls",
       "description": "URL that anyone can open."
     },
     "private_url": {
-      "type": "string",
-      "pattern": "^https?://[^\\s/]+\\S*$",
+      "$ref": "#/$defs/urls",
       "description": "URL behind a login or on a private network.",
       "x-private-only": true
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "url": {
+      "type": "string",
+      "pattern": "^https?://[^\\s/]+\\S*$"
+    },
+    "urls": {
+      "description": "One URL, or several with the main one first.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/url"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/url"
+          }
+        }
+      ]
+    }
+  }
 }
