@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "deployment",
+  "description": "Where and how the work runs. Private-only: it names hosts and apps.",
+  "x-private-only": true,
+  "type": "object",
+  "required": ["schema", "host", "platform"],
+  "properties": {
+    "schema": { "type": "string" },
+    "host": { "type": "string", "minLength": 1, "description": "Machine or provider it runs on." },
+    "platform": { "type": "string", "minLength": 1, "description": "What runs it: dokku, systemd, github-pages..." },
+    "app": { "type": "string", "minLength": 1, "description": "Name of the app or unit on that platform." },
+    "command": { "type": "string", "minLength": 1, "description": "Command that deploys a new version." }
+  },
+  "additionalProperties": false
+}

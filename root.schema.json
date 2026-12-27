@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "repo-metadata.toml",
+  "description": "Knows no domain field: only its own pinned schema, and tables that each pin theirs.",
+  "type": "object",
+  "required": ["schema"],
+  "properties": {
+    "schema": { "$ref": "#/$defs/pinned" }
+  },
+  "additionalProperties": {
+    "type": "object",
+    "required": ["schema"],
+    "properties": {
+      "schema": { "$ref": "#/$defs/pinned" }
+    }
+  },
+  "$defs": {
+    "pinned": {
+      "description": "GitHub blob URL of a schema at a full commit SHA, never a branch or a tag.",
+      "type": "string",
+      "pattern": "^https://github\\.com/[^/]+/[^/]+/blob/[0-9a-f]{40}/.+$"
+    }
+  }
+}
